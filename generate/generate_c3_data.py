@@ -45,7 +45,7 @@ PROVENANCE_ROWS: list[tuple[str, str, str]] = []
 
 # ── Superseded policy PDF ──────────────────────────────────────────────────────
 def render_superseded_knee_policy(out: Path) -> None:
-    """Render a simple text-based policy PDF mimicking Excellus policy doc style.
+    """Render a simple text-based policy PDF mimicking Health Plan policy doc style.
 
     Content deliberately diverges from POL-ORTHO-2024-001:
     - LOS recommendation: 5 days (current is 3 days)
@@ -76,7 +76,7 @@ def render_superseded_knee_policy(out: Path) -> None:
     pdf.cell(0, 6, "Coverage and Medical Necessity", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("helvetica", "", 10)
     pdf.multi_cell(0, 5,
-        "Excellus BlueCross BlueShield covers elective total knee arthroplasty (CPT 27447) when the member "
+        "Atlantic Health covers elective total knee arthroplasty (CPT 27447) when the member "
         "meets established medical necessity criteria. Primary indications include: severe osteoarthritis "
         "of the knee (ICD-10 M17.10 - M17.12), severe rheumatoid arthritis with structural damage (M05, M06), "
         "and post-traumatic knee degeneration unresponsive to non-surgical management for at least six months."

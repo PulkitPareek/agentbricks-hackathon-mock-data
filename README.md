@@ -1,6 +1,6 @@
 # Agent Bricks Hackathon — Mock Data
 
-Synthetic healthcare claims-audit mock data + a Databricks setup notebook for the **Excellus × Databricks Agent Bricks Hackathon** (Wednesday, May 27, 2026). All four challenges (OCR, Policy Lookup, Pre-Auth Verification, Accumulator Audit) load from this one repo.
+Synthetic healthcare claims-audit mock data + a Databricks setup notebook for the **Agent Bricks Hackathon** (Wednesday, May 27, 2026). All four challenges (OCR, Policy Lookup, Pre-Auth Verification, Accumulator Audit) load from this one repo.
 
 Internally consistent across systems — the same `member_id` / `claim_id` appears in Facets, Care Advance, Cognos, and Quick Claim. Deliberate discrepancies are baked in for challenge testing (e.g., `CLM2024-H001` has a Facets-↔-Care-Advance mismatch by design).
 
@@ -44,7 +44,7 @@ agentbricks-hackathon-mock-data/
 │   │   ├── images/                ← UB-04 and CMS-1500 paper-claim PDFs
 │   │   └── paper_claim_manifest.csv
 │   ├── sharepoint/
-│   │   ├── docs/                  ← active Excellus policy PDFs
+│   │   ├── docs/                  ← active Health Plan policy PDFs
 │   │   └── docs_archive/          ← superseded policy PDFs (keep OUT of KA)
 │   └── provenance.csv             ← source of each file (B = upstream Brennan seed, G = added for footgun coverage)
 ├── schemas/                       ← table DDLs (reference; the loader uses them inline)
@@ -97,4 +97,4 @@ If you want to regenerate the augments from scratch, run the four scripts in `ge
 
 ## License
 
-For Excellus × Databricks Agent Bricks Hackathon use. Synthetic data only; not for any other purpose without permission.
+For Agent Bricks Hackathon use. Synthetic data only; not for any other purpose without permission.

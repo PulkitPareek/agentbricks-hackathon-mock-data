@@ -2,7 +2,7 @@
 # MAGIC %md
 # MAGIC # Agent Bricks Hackathon — Load Mock Data
 # MAGIC
-# MAGIC One-shot loader for the hackathon seed data. Run this once per Excellus team
+# MAGIC One-shot loader for the hackathon seed data. Run this once per hackathon team
 # MAGIC schema to land all 11 Delta tables and 4 UC Volumes.
 # MAGIC
 # MAGIC **Set `CATALOG` and `SCHEMA` below, then `Run All`.**
@@ -35,7 +35,7 @@ spark.sql(f"CREATE SCHEMA  IF NOT EXISTS {CATALOG}.{SCHEMA} COMMENT 'Shared seed
 
 for vol, comment in [
     ("claims_inbound",  "Scanned paper claim PDFs (UB-04 + CMS-1500) — input to C1 OCR"),
-    ("policy_docs",     "Active Excellus policy PDFs — input to C3/C4 KAs"),
+    ("policy_docs",     "Active Health Plan policy PDFs — input to C3/C4 KAs"),
     ("policy_archive",  "Superseded policy PDFs — keep OUT of the KA"),
     ("oop_policy",      "Out-of-Pocket policy POL-BEN-2024-015 — input to C5 KA"),
 ]:

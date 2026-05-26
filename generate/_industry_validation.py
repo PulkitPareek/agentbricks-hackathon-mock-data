@@ -1,7 +1,7 @@
 """Industry-conformance helpers shared by all generate_c<N>_data.py scripts.
 
 Every value the generation scripts emit MUST flow through helpers here — no string
-literals for codes. Senior Excellus engineers will spot fake data instantly otherwise.
+literals for codes. Senior payer engineers will spot fake data instantly otherwise.
 
 See docs/architectures/industry_schemas.md for the full standards reference.
 """
@@ -40,7 +40,7 @@ def random_npi(rng: random.Random) -> str:
 
 
 # ── BCBS member / subscriber ID ─────────────────────────────────────────────────
-# 3-alpha plan prefix + 9 numeric. 'YDD' is a fictional Excellus-style prefix.
+# 3-alpha plan prefix + 9 numeric. 'YDD' is a fictional fictional prefix.
 BCBS_PLAN_PREFIX = "YDD"
 
 

@@ -112,63 +112,62 @@ ACCUMULATORS_AUGMENTATIONS = [
 
 
 def append_cognos_rows() -> int:
+    """Augmentations OVERRIDE existing (member_id, benefit_type) rows so the
+    designed edge-case scenarios actually land — the seed defaults are weaker.
+    Earlier behavior skipped on conflict and silently dropped 7 of 10 rows."""
     with open(COGNOS, newline="") as f:
         reader = csv.DictReader(f)
         fieldnames = list(reader.fieldnames or [])
         rows = list(reader)
-        existing = {(r["member_id"], r["benefit_type"]) for r in rows}
+    by_key = {(r["member_id"], r["benefit_type"]): r for r in rows}
 
-    added = 0
+    changed = 0
     for (member_id, name, plan_id, year, btype, sed_, acc, fam_acc, cnt, lcd, _scenario) in COGNOS_AUGMENTATIONS:  # noqa: ARG005
-        _ = _scenario  # documented in the tuple for traceability
-        if (member_id, btype) in existing:
-            continue
-        rows.append({
+        _ = _scenario
+        new_row = {
             "subscriber_id": f"SUB{member_id[-3:]}",
             "member_id": member_id, "member_name": name,
             "plan_id": plan_id, "plan_year": str(year),
             "benefit_type": btype, "service_effective_date": sed_,
             "accumulated_amount": str(acc), "family_accumulated_amount": str(fam_acc),
             "claim_count": str(cnt), "last_claim_date": lcd,
-        })
-        existing.add((member_id, btype))
-        added += 1
+        }
+        by_key[(member_id, btype)] = new_row
+        changed += 1
 
-    if added > 0:
-        with open(COGNOS, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=fieldnames)
-            w.writeheader()
-            w.writerows(rows)
-    return added
+    with open(COGNOS, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(by_key.values())
+    return changed
 
 
 def append_accumulators_rows() -> int:
+    """Augmentations OVERRIDE existing (member_id, accumulator_type) rows. Same
+    rationale as append_cognos_rows — earlier dedupe-skip silently dropped intent."""
     with open(ACCUMULATORS, newline="") as f:
         reader = csv.DictReader(f)
         fieldnames = list(reader.fieldnames or [])
         rows = list(reader)
-        existing = {(r["member_id"], r["accumulator_type"]) for r in rows}
+    by_key = {(r["member_id"], r["accumulator_type"]): r for r in rows}
 
-    added = 0
+    changed = 0
     for (member_id, subscriber_id, plan_id, year, acc_type, sed, acc, fam_acc, ts) in ACCUMULATORS_AUGMENTATIONS:
-        if (member_id, acc_type) in existing:
-            continue
-        rows.append({
+        new_row = {
             "member_id": member_id, "subscriber_id": subscriber_id,
             "plan_id": plan_id, "plan_year": str(year),
             "accumulator_type": acc_type, "service_effective_date": sed,
             "accumulated_amount": str(acc), "family_accumulated_amount": str(fam_acc),
             "last_updated_ts": ts,
-        })
-        existing.add((member_id, acc_type))
-        added += 1
+        }
+        by_key[(member_id, acc_type)] = new_row
+        changed += 1
 
-    if added > 0:
-        with open(ACCUMULATORS, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=fieldnames)
-            w.writeheader()
-            w.writerows(rows)
-    return added
+    with open(ACCUMULATORS, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(by_key.values())
+    return changed
 
 
 def write_provenance() -> None:

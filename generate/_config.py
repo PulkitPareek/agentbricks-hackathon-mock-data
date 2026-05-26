@@ -1,4 +1,4 @@
-"""Centralized configuration for all Excellus hackathon scripts.
+"""Centralized configuration for all hackathon scripts.
 
 Two layers:
 
@@ -11,7 +11,7 @@ Two layers:
    |--------------------------|----------------------|--------------------------------------|
    | DBX_PROFILE              | DEFAULT              | ~/.databrickscfg profile name        |
    | DBX_CATALOG              | ppareek              | UC catalog for the master schema     |
-   | DBX_MASTER_SCHEMA        | excellus_master      | Schema for the reference solutions   |
+   | DBX_MASTER_SCHEMA        | hackathon_master      | Schema for the reference solutions   |
    | DBX_WAREHOUSE_NAME       | Shared SQL Warehouse | Preferred SQL warehouse (by name)    |
    | DBX_WAREHOUSE_FALLBACKS  | Serverless Starter Warehouse,HLS AMER SQL Warehouse | comma-separated fallback warehouse names |
 
@@ -43,7 +43,7 @@ PROFILE: str = os.environ.get("DBX_PROFILE", "DEFAULT")
 CATALOG: str = os.environ.get("DBX_CATALOG", "ppareek")
 # Master schema = shared SEED data (Brennan's facets_*, cms_*, cognos_*, care_advance_*,
 # quick_claim_manifest). Read-only inputs for every challenge.
-MASTER_SCHEMA: str = os.environ.get("DBX_MASTER_SCHEMA", "excellus_master")
+MASTER_SCHEMA: str = os.environ.get("DBX_MASTER_SCHEMA", "hackathon_master")
 # Per-challenge schemas = isolated OUTPUTS for our reference solutions.
 # Each team gets a similarly-named schema during hackathon (with a team prefix).
 CHALLENGE_SCHEMAS: dict[str, str] = {

@@ -82,7 +82,7 @@ PROVIDER_ADDRESSES = {
     "Olean General Hospital": "515 Main St, Olean NY 14760",
     "United Memorial Medical Center": "127 North St, Batavia NY 14020",
     "Wilson Memorial Hospital": "33-57 Harrison St, Johnson City NY 13790",
-    "Excellus PPO Network": "165 Court St, Rochester NY 14647",
+    "Atlantic Health PPO Network": "165 Court St, Rochester NY 14647",
 }
 
 
@@ -241,7 +241,7 @@ def add_cms1500_augmentation(claim_rows: list[dict]) -> tuple[dict, dict]:
         rendering_provider_name="Robert Lee, MD",
         billing_provider_name="University Medical Group",
         billing_provider_npi=new_npi,
-        plan_name="Excellus BCBS Gold PPO",
+        plan_name="Atlantic Health BCBS Gold PPO",
     )
     path = IMAGES_DIR / f"{new_image_id}.pdf"
     render_cms1500(content, path)

@@ -18,7 +18,7 @@ The primary claim record. One row per claim; `claim_id` is the pivot.
 | `provider_name` | STRING | Billing provider name (may not match Care Advance exactly — fuzzy by design) |
 | `claim_type` | STRING | `UB04` (institutional) or `CMS1500` (professional) |
 | `total_billed_amount` | DOUBLE | Provider's billed charges |
-| `total_allowed_amount` | DOUBLE | Excellus-allowed amount after pricing |
+| `total_allowed_amount` | DOUBLE | Health-plan-allowed amount after pricing |
 | `drg_code` | STRING | MS-DRG (UB-04 only); 3 digits |
 | `drg_days` | INT | Length of stay (UB-04 only) |
 | `service_from_date` | DATE | First service date; **use this for 90-day lookback (Challenge 5)** |

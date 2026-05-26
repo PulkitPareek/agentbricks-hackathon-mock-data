@@ -28,9 +28,9 @@ class UB04Content:
     # FL6 — statement covers period (from-to)
     service_from_date: str = ""
     service_to_date: str = ""
-    # FL12 — patient name
+    # FL8 — patient name
     patient_name: str = ""
-    # FL13 — patient address
+    # FL9 — patient address
     patient_address: str = ""
     # FL17 — discharge status (2 digits)
     discharge_status: str = "01"
@@ -51,9 +51,9 @@ class UB04Content:
     primary_diagnosis: str = ""
     # FL67A-Q — secondary diagnoses
     secondary_diagnoses: list[str] = field(default_factory=list)
-    # FL70 — admitting / DRG code
+    # FL71 — Prospective Payment System (PPS) / MS-DRG code
     drg_code: str = ""
-    # FL71 — DRG procedure code (ICD-10-PCS)
+    # FL74 — Principal Procedure Code (ICD-10-PCS)
     procedure_code: str = ""
     # Footer line — total charges
     total_charges: float = 0.0
@@ -116,8 +116,8 @@ def render_ub04(c: UB04Content, out_path: Path) -> None:
     kv("FL4 Type of Bill:", c.bill_type)
     kv("FL5 Federal Tax ID:", c.federal_tax_id)
     kv("FL6 Statement Covers Period:", f"From {c.service_from_date}  Through {c.service_to_date}")
-    kv("FL12 Patient Name:", c.patient_name)
-    kv("FL13 Patient Address:", c.patient_address)
+    kv("FL8 Patient Name:", c.patient_name)
+    kv("FL9 Patient Address:", c.patient_address)
     kv("FL17 Patient Discharge Status:", c.discharge_status)
 
     if c.occurrence_codes:
@@ -151,9 +151,9 @@ def render_ub04(c: UB04Content, out_path: Path) -> None:
     kv("FL67 Principal Diagnosis:", c.primary_diagnosis)
     if c.secondary_diagnoses:
         kv("FL67A-Q Secondary Diagnoses:", " | ".join(c.secondary_diagnoses))
-    kv("FL70 DRG Code:", c.drg_code)
+    kv("FL71 PPS / MS-DRG Code:", c.drg_code)
     if c.procedure_code:
-        kv("FL71 Principal Procedure (ICD-10-PCS):", c.procedure_code)
+        kv("FL74 Principal Procedure (ICD-10-PCS):", c.procedure_code)
 
     pdf.ln(4)
     pdf.set_font("helvetica", "B", 10)
