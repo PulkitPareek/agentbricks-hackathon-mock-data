@@ -1,0 +1,23 @@
+file_path,source,generator,generated_at
+data/raw/care_advance/authorizations.json,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/cms_public/ccs_categories.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/cms_public/hcc_mappings.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/cms_public/icd10_hierarchy.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/cognos/accumulator_report.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/facets/accumulators.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/facets/auth_summary.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/facets/benefit_summary.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/facets/claim_header.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/facets/claim_history.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/quick_claim/images/IMG00001.pdf,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/quick_claim/images/IMG00002.pdf,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/quick_claim/paper_claim_manifest.csv,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/sharepoint/docs/POL-BEN-2024-015_oop_accumulator_policy.pdf,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/sharepoint/docs/POL-CARD-2024-008_heart_failure_admission_criteria.pdf,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/sharepoint/docs/POL-ORTHO-2024-001_knee_replacement_prior_auth.pdf,B,vendored from btbeal-db/claims-hackathon-mock-data@72cf13e7bc982fb3400fa84db1025cd544eee9b3,2026-05-23
+data/raw/quick_claim/images/IMG00003.pdf,G,generate_c1_data.fill_dangling_ub04_pdfs,2026-05-23
+data/raw/quick_claim/images/IMG00006.pdf,G,generate_c1_data.fill_dangling_ub04_pdfs,2026-05-23
+data/raw/quick_claim/images/IMG00010.pdf,G,generate_c1_data.fill_dangling_ub04_pdfs,2026-05-23
+data/raw/quick_claim/images/IMG00011.pdf,G,generate_c1_data.add_cms1500_augmentation,2026-05-23
+data/raw/sharepoint/docs_archive/POL-ORTHO-2023-009_knee_replacement_prior_auth_SUPERSEDED.pdf,G,generate_c3_data.render_superseded_knee_policy,2026-05-23
+data/raw/sharepoint/docs/POL-HIGHDOLLAR-2024-022_inpatient_review_criteria.pdf,G,generate_c4_data.render_highdollar_policy,2026-05-23
